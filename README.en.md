@@ -14,11 +14,9 @@ Current independent maintenance release: **v1.27.6**, aligned with the organizat
 
 This repository maintains the largely settled **TrollStore edition**, focusing on compatibility, stability and its existing injection / web / MCP workflows.
 
-The Jailbreak edition is now the independent [IOSDecryptHub](https://github.com/decrypthub/IOSDecryptHub) project: a complete deb with a persistent phone daemon, Manager UI, loader and Agent, with per-app injection controls, APT updates, Inline Hook and Trace planned.
+The Jailbreak edition lives in the independent [IOSDecryptHub](https://github.com/decrypthub/IOSDecryptHub) repository (currently **v2.0.5**), shipping complete Rootless / RootHide `.deb` packages (persistent `idhjd` daemon, native Manager UI, lightweight Loader, and Agent with Inline Hook / QBDI Trace) via the signed APT repository, alongside the `idh` CLI / MCP gateway in `cli/`.
 
-Each project maintains its own main branch, versions and releases. The historical jailbreak branch is retained for reference, not active product development. Port applicable fixes explicitly.
-
-The Jailbreak project now builds complete v1 packages independently. Its persistent analysis daemon, new Manager and Inline Hook / Trace remain planned. See its [product architecture](https://github.com/decrypthub/IOSDecryptHub/blob/main/docs/PRODUCT_ARCHITECTURE.md).
+Each project maintains its own `main` branch, versions, and releases. The historical `jailbreak` branch is retained for reference only, not active development. See the [jailbreak product architecture](https://github.com/decrypthub/IOSDecryptHub/blob/main/docs/PRODUCT_ARCHITECTURE.md).
 
 ## Getting the dylib
 
@@ -85,7 +83,7 @@ idh connect <device IP>:8088
 idh mcp
 ```
 
-`idh mcp` converts the device's HTTP MCP into a local stdio MCP, usable as a fixed MCP configuration for clients such as Codex and Claude. `connect` saves the device as a persistent connection; afterwards `devices` / `watch` / `open` / `mcp` use it directly. You can also pass `--endpoint http://<device IP>:8088` for a one-off connection.
+`idh mcp` converts the device's HTTP MCP into a local stdio MCP, usable as a fixed MCP configuration for clients such as Codex and Claude. `connect` saves the device as a persistent connection; afterwards `devices` / `tools` / `call` / `mcp` use it directly. You can also pass `--endpoint http://<device IP>:8088` for a one-off connection.
 
 ## Build Variants
 

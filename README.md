@@ -13,11 +13,9 @@ IOSDecryptHub 是一个注入到 iOS App 进程中的运行时分析 dylib，可
 
 本仓库维护 **巨魔版（TrollStore）**，能力基本定型，重点维护兼容性、稳定性和现有注入 / Web / MCP 使用方式。
 
-越狱版已迁为独立项目 [IOSDecryptHub 越狱版](https://github.com/decrypthub/IOSDecryptHub)，采用手机常驻守护程序、管理 UI、注入 Loader 与 Agent 的完整 deb，规划逐应用注入开关、越狱源统一更新以及 Inline Hook / Trace。
+越狱版位于独立主仓 [IOSDecryptHub](https://github.com/decrypthub/IOSDecryptHub)（当前 **v2.0.5**），已交付手机常驻守护程序 `idhjd`、原生 Manager UI、轻量注入 Loader、Agent（含 Inline Hook / QBDI Trace / 运行时分析）完整 `.deb` 整包与签名 APT 源，并将配套 `idh` CLI / MCP 网关一并维护在主仓 `cli/` 目录。
 
-两个项目各自维护 main、版本和发布，不再通过本仓的两个长期分支区分产品；历史 jailbreak 分支保留追溯，不再作为开发入口。适用修复按需移植。
-
-越狱版已恢复完整 v1 基线并提供独立完整 deb；常驻分析服务、新 UI、Inline Hook 与 Trace 继续按路线图开发。详见 [越狱产品架构](https://github.com/decrypthub/IOSDecryptHub/blob/main/docs/PRODUCT_ARCHITECTURE.md)。
+两个项目各自维护 `main`、版本和发布，不再通过本仓的长期分支区分产品；历史 `jailbreak` 分支仅保留追溯，不作为开发入口。适用修复按需移植。详见 [越狱产品架构](https://github.com/decrypthub/IOSDecryptHub/blob/main/docs/PRODUCT_ARCHITECTURE.md)。
 
 ## 获取 dylib
 
@@ -84,7 +82,7 @@ idh connect <设备 IP>:8088
 idh mcp
 ```
 
-`idh mcp` 将设备上的 HTTP MCP 转换为本机 stdio MCP，可作为 Codex、Claude 等客户端的固定 MCP 配置。`connect` 会把设备保存为持久连接，之后 `devices` / `watch` / `open` / `mcp` 直接使用；也可以临时用 `--endpoint http://<设备 IP>:8088` 指定。
+`idh mcp` 将设备上的 HTTP MCP 转换为本机 stdio MCP，可作为 Codex、Claude 等客户端的固定 MCP 配置。`connect` 会把设备保存为持久连接，之后 `devices` / `tools` / `call` / `mcp` 可直接使用；也可以临时用 `--endpoint http://<设备 IP>:8088` 指定。
 
 ## 编译变体
 
