@@ -8,8 +8,8 @@
 #   - 触发走宿主注册的 dhtest:// URL scheme，全程无需手点屏幕
 #
 # 用法:
-#   ./tests/device_test.sh --host 192.168.200.162 --label rootless-ios16.6
-#   ./tests/device_test.sh --host 192.168.200.148 --prefix "" --label roothide-ios16.2
+#   ./tests/device_test.sh --host 192.168.1.10 --label rootless-ios16.6
+#   ./tests/device_test.sh --host 192.168.1.11 --prefix "" --label roothide-ios16.2
 #
 # 前提: 主包已安装（提供 loader+引擎）且宿主 bundleID 在启用名单里；
 #       未满足时脚本会直接给出修复命令（scripts/device_install.sh ...）。
